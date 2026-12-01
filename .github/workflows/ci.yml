@@ -1,0 +1,53 @@
+
+name: XYZ Events CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Backend and Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Get the source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install .NET 8
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Step 3: Restore .NET dependencies
+      - name: Restore .NET packages
+        run: dotnet restore XYZEvents.sln
+
+      # Step 4: Build .NET solution
+      - name: Build .NET solution
+        run: dotnet build XYZEvents.sln --configuration Release --no-restore
+
+      # Step 5: Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: XYZEvents.Web/ClientApp/package-lock.json
+
+      # Step 6: Install Angular dependencies
+      - name: Install Angular dependencies
+        working-directory: XYZEvents.Web/ClientApp
+        run: npm ci
+
+      # Step 7: Build Angular frontend
+      - name: Build Angular frontend
+        working-directory: XYZEvents.Web/ClientApp
+        run: npm run build
