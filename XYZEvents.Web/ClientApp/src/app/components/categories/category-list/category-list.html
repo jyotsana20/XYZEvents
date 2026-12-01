@@ -1,0 +1,103 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Platform administration</p>
+      <h1 class="page-title">Categories</h1>
+      <p class="page-sub">Manage event categories used to organize events.</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="openAdd()">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      Add category
+    </button>
+  </header>
+
+  @if (isLoading) {
+  <div class="loading-state" role="status">Loading categories...</div>
+  } @else if (categories.length > 0) {
+  <section class="table-card" aria-label="Event categories">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Created</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cat of categories; track cat.id) {
+          <tr>
+            <td>
+              <div class="category-name">
+                <span class="category-dot" aria-hidden="true"></span>
+                {{ cat.name }}
+              </div>
+            </td>
+            <td class="muted">{{ cat.description || '—' }}</td>
+            <td class="muted">{{ formatDate(cat.createdAt) }}</td>
+            <td>
+              <div class="actions">
+                <button class="icon-btn" type="button" (click)="openEdit(cat)"
+                        [attr.aria-label]="'Edit ' + cat.name" title="Edit category">
+                  <i class="ti ti-edit" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn danger" type="button" (click)="delete(cat)"
+                        [attr.aria-label]="'Delete ' + cat.name" title="Delete category">
+                  <i class="ti ti-trash" aria-hidden="true"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  } @else {
+  <section class="empty-state">
+    <span class="empty-icon"><i class="ti ti-category" aria-hidden="true"></i></span>
+    <h2>No categories found</h2>
+    <p>Create a category to help organize events.</p>
+    <button class="btn-primary" type="button" (click)="openAdd()">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      Add category
+    </button>
+  </section>
+  }
+
+  @if (showModal) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <section class="modal" role="dialog" aria-modal="true"
+             [attr.aria-label]="isEditMode ? 'Edit category' : 'Add category'"
+             (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">Category management</p>
+          <h2>{{ isEditMode ? 'Edit category' : 'Add category' }}</h2>
+        </div>
+        <button class="icon-btn" type="button" (click)="closeModal()" aria-label="Close dialog">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="category-name">Name</label>
+          <input id="category-name" type="text" [(ngModel)]="form.name" placeholder="Category name" />
+        </div>
+        <div class="form-group">
+          <label for="category-description">Description</label>
+          <textarea id="category-description" [(ngModel)]="form.description"
+                    placeholder="Description (optional)" rows="3"></textarea>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn-secondary" type="button" (click)="closeModal()">Cancel</button>
+        <button class="btn-primary" type="button" (click)="save()">
+          {{ isEditMode ? 'Save changes' : 'Create category' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+  }
+</main>

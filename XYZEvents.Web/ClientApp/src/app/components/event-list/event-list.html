@@ -1,0 +1,119 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Discover and manage</p>
+      <h1 class="page-title">Events</h1>
+      <p class="page-subtitle">
+        @if (isEventOrganiser) { Your organized events }
+        @else if (isSuperAdmin) { All events in the system }
+        @else { Published events }
+      </p>
+    </div>
+    @if (canCreate) {
+    <button class="btn-primary" type="button" (click)="goToCreate()">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      New Event
+    </button>
+    }
+  </header>
+
+  @if (error) {
+  <div class="error-banner" role="alert">{{ error }}</div>
+  }
+
+  @if (loading) {
+  <div class="loading-state" role="status">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    Loading events...
+  </div>
+  } @else {
+  <section class="event-list-grid" aria-label="Events">
+    @for (event of events; track event.id) {
+    <article class="event-card" (click)="goToDetail(event.id)">
+      <div class="event-card-header">
+        <span class="category-tag">{{ event.categoryName }}</span>
+        <span class="status-badge" [ngClass]="getStatusClass(event.status)">{{ event.status }}</span>
+      </div>
+
+      <div class="event-card-main">
+        <h2 class="event-title">{{ event.title }}</h2>
+        <p class="event-location">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          {{ event.location || 'Location to be announced' }}
+        </p>
+      </div>
+
+      <div class="event-facts">
+        <div class="event-fact">
+          <span class="fact-label"><i class="ti ti-calendar-event" aria-hidden="true"></i> Starts</span>
+          <span class="fact-value">{{ event.startDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="event-fact">
+          <span class="fact-label"><i class="ti ti-ticket" aria-hidden="true"></i> Price</span>
+          <span class="fact-value">{{ event.price | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+        <div class="event-fact">
+          <span class="fact-label"><i class="ti ti-armchair" aria-hidden="true"></i> Seats</span>
+          <span class="fact-value">{{ event.availableSeats }} / {{ event.capacity }}</span>
+        </div>
+      </div>
+
+      @if (canCreate) {
+      <div class="event-publication">
+        <span class="publication-indicator" [class.published]="event.isPublished"></span>
+        {{ event.isPublished ? 'Published' : 'Unpublished' }}
+      </div>
+      }
+
+      <div class="event-summary-wrap" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+        <app-event-summary [eventId]="event.id" [compact]="true"></app-event-summary>
+      </div>
+
+      <footer class="event-card-actions" (click)="$event.stopPropagation()">
+        <button class="text-action" type="button" (click)="goToDetail(event.id)">
+          View details <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+        </button>
+
+        @if (isParticipant && event.status === 'Upcoming') {
+        @if (isRegistered(event.id)) {
+        <span class="registered-badge"><i class="ti ti-check" aria-hidden="true"></i> Registered</span>
+        } @else {
+        <button class="btn-register-sm"
+                type="button"
+                [disabled]="event.availableSeats === 0"
+                (click)="registerEvent(event)">
+          {{ event.availableSeats === 0 ? 'Full' : 'Register' }}
+        </button>
+        }
+        }
+
+        @if (canCreate) {
+        <div class="management-actions">
+          @if (canPublish(event)) {
+          <button class="btn-edit" type="button" (click)="publishEvent(event)">Publish</button>
+          }
+          @if (canEdit(event)) {
+          <button class="btn-edit" type="button" (click)="goToEdit(event.id)">Edit</button>
+          }
+          @if (canDelete(event)) {
+          <button class="btn-delete"
+                  type="button"
+                  [disabled]="deletingId === event.id"
+                  (click)="deleteEvent(event)">
+            {{ deletingId === event.id ? 'Deleting...' : 'Delete' }}
+          </button>
+          }
+        </div>
+        }
+      </footer>
+    </article>
+    } @empty {
+    <div class="empty-state">
+      <span class="empty-icon"><i class="ti ti-calendar-off" aria-hidden="true"></i></span>
+      <h2>No events found</h2>
+      <p>Events will appear here when they are available.</p>
+    </div>
+    }
+  </section>
+  }
+</main>

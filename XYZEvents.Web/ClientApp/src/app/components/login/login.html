@@ -1,0 +1,47 @@
+<main class="auth-page" dir="rtl">
+  <section class="auth-card" aria-labelledby="login-title">
+    <div class="auth-brand" dir="ltr">
+      <span class="brand-mark"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+      <span>XYZ Events</span>
+    </div>
+
+    <div class="auth-heading">
+      <h1 id="login-title">مرحبًا بك في XYZ Events</h1>
+      <p>سجّل الدخول للمتابعة إلى حسابك</p>
+    </div>
+
+    <form class="auth-form" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="login-email">البريد الإلكتروني</label>
+        <input id="login-email"
+               type="email"
+               [(ngModel)]="loginData.email"
+               name="email"
+               placeholder="name@example.com"
+               autocomplete="email"
+               required />
+      </div>
+
+      <div class="field">
+        <label for="login-password">كلمة المرور</label>
+        <input id="login-password"
+               type="password"
+               [(ngModel)]="loginData.password"
+               name="password"
+               placeholder="أدخل كلمة المرور"
+               autocomplete="current-password"
+               required />
+      </div>
+
+      <button class="auth-submit" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'جارٍ تسجيل الدخول...' : 'دخول' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      ليس لديك حساب؟
+      <a [routerLink]="['/register']">سجّل الآن</a>
+    </p>
+  </section>
+</main>
+<app-footer></app-footer>

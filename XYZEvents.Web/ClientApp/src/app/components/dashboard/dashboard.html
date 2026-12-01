@@ -1,0 +1,432 @@
+<main class="dashboard">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">XYZ Events workspace</p>
+      <h1 class="welcome-title">Welcome back, {{ currentUser?.fullName ?? 'User' }}</h1>
+      <p class="welcome-sub">Here’s your latest overview.</p>
+    </div>
+    <div class="header-actions">
+      <span class="role-chip">{{ currentUser?.role }}</span>
+      @if (isEventOrganiser) {
+      <button class="primary-button" type="button" (click)="navigate('/events/new')">
+        <i class="ti ti-plus" aria-hidden="true"></i>
+        Create Event
+      </button>
+      }
+    </div>
+  </header>
+
+  @if (loading) {
+  <div class="loading-state" role="status">Loading dashboard...</div>
+  }
+
+  @if (isSuperAdmin && !loading) {
+  <section class="dashboard-section" aria-label="Platform overview">
+    <div class="metrics-grid">
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/admin/users')"
+           (keydown.enter)="navigate('/admin/users')">
+        <span class="metric-icon navy"><i class="ti ti-users" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Total users</span>
+          <span class="metric-value">{{ totalUsers }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/events')"
+           (keydown.enter)="navigate('/events')">
+        <span class="metric-icon teal"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Total events</span>
+          <span class="metric-value">{{ totalEvents }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/admin/registrations')"
+           (keydown.enter)="navigate('/admin/registrations')">
+        <span class="metric-icon blue"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Registrations</span>
+          <span class="metric-value">{{ totalRegistrations }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/admin/payments')"
+           (keydown.enter)="navigate('/admin/payments')">
+        <span class="metric-icon amber"><i class="ti ti-credit-card" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Payments</span>
+          <span class="metric-value">{{ totalPayments }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card revenue-card">
+        <span class="metric-icon revenue-icon"><i class="ti ti-currency-dollar" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Paid revenue</span>
+          <span class="metric-value">${{ totalRevenue | number:'1.2-2' }}</span>
+          <span class="metric-note">Completed payments</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-title">Quick actions</h2>
+        <p class="section-description">Jump to a platform management area.</p>
+      </div>
+    </div>
+    <div class="quick-actions-grid">
+      <button class="quick-action" type="button" (click)="navigate('/admin/users')">
+        <span class="quick-action-icon"><i class="ti ti-users" aria-hidden="true"></i></span>
+        <span><strong>Manage users</strong><small>Accounts and access</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/admin/categories')">
+        <span class="quick-action-icon"><i class="ti ti-tags" aria-hidden="true"></i></span>
+        <span><strong>Manage categories</strong><small>Organise event types</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/admin/registrations')">
+        <span class="quick-action-icon"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span>
+        <span><strong>Registrations</strong><small>Review attendee activity</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/admin/payments')">
+        <span class="quick-action-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></span>
+        <span><strong>Payments</strong><small>View transactions</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+
+  <section class="dashboard-section panel">
+    <div class="section-heading panel-heading">
+      <div>
+        <h2 class="section-title">Recent registrations</h2>
+        <p class="section-description">Latest activity available from registration records.</p>
+      </div>
+      <button class="text-action" type="button" (click)="navigate('/admin/registrations')">
+        View all <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="table-scroll">
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Event</th>
+            <th>Registered</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (registration of recentAdminRegistrations; track registration.id) {
+          <tr>
+            <td class="primary-cell">{{ registration.attendeeName }}</td>
+            <td>{{ registration.eventTitle }}</td>
+            <td>{{ registration.registrationDate | date:'mediumDate' }}</td>
+            <td><span class="status-pill">{{ registration.status }}</span></td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="4" class="empty-cell">No registration activity is available yet.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  }
+
+  @if (isEventOrganiser && !loading) {
+  <section class="dashboard-section" aria-label="Event organiser overview">
+    <div class="metrics-grid">
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/events')"
+           (keydown.enter)="navigate('/events')">
+        <span class="metric-icon teal"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">My events</span>
+          <span class="metric-value">{{ myEvents.length }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-icon green"><i class="ti ti-circle-check" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Published events</span>
+          <span class="metric-value">{{ publishedEventsCount }}</span>
+        </span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-icon blue"><i class="ti ti-armchair" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Total capacity</span>
+          <span class="metric-value">{{ myEventsTotalSeats }}</span>
+        </span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-icon amber"><i class="ti ti-ticket" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Seats booked</span>
+          <span class="metric-value">{{ myEventsBookedSeats }}</span>
+          <span class="metric-note">Calculated from capacity and available seats</span>
+        </span>
+      </div>
+
+      <div class="metric-card occupancy-metric">
+        <span class="metric-icon teal"><i class="ti ti-chart-bar" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Overall occupancy</span>
+          <span class="metric-value">{{ getOccupancyRate() }}%</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section panel">
+    <div class="section-heading panel-heading">
+      <div>
+        <h2 class="section-title">My events</h2>
+        <p class="section-description">Monitor event status and manage your listings.</p>
+      </div>
+      <button class="text-action" type="button" (click)="navigate('/events')">
+        View all <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    @if (myEvents.length > 0) {
+    <div class="table-scroll">
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Seats available</th>
+            <th>Status</th>
+            <th>Publication</th>
+            <th><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (event of myEvents.slice(0, 5); track event.id) {
+          <tr class="event-row" (click)="navigate('/events/' + event.id)">
+            <td class="primary-cell">{{ event.title }}</td>
+            <td>{{ event.startDate | date:'mediumDate' }}</td>
+            <td>{{ event.location || '—' }}</td>
+            <td>{{ event.availableSeats }} / {{ event.capacity }}</td>
+            <td>
+              <span class="status-pill"
+                    [class.status-active]="event.status === 'Active'"
+                    [class.status-upcoming]="event.status === 'Upcoming'"
+                    [class.status-draft]="event.status === 'Draft'"
+                    [class.status-cancelled]="event.status === 'Cancelled'"
+                    [class.status-completed]="event.status === 'Completed'">{{ event.status }}</span>
+            </td>
+            <td>
+              <span class="publication-pill" [class.is-published]="event.isPublished">
+                {{ event.isPublished ? 'Published' : 'Unpublished' }}
+              </span>
+            </td>
+            <td class="row-actions" (click)="$event.stopPropagation()">
+              <button class="table-action" type="button" (click)="navigate('/events/' + event.id)">
+                View
+              </button>
+              <button class="table-action" type="button" (click)="navigate('/events/' + event.id + '/edit')">
+                Edit
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    } @else {
+    <div class="empty-state">
+      <span class="empty-icon"><i class="ti ti-calendar-plus" aria-hidden="true"></i></span>
+      <h3>No events yet</h3>
+      <p>Create an event to start managing your listings.</p>
+      <button class="primary-button" type="button" (click)="navigate('/events/new')">
+        <i class="ti ti-plus" aria-hidden="true"></i>
+        Create Event
+      </button>
+    </div>
+    }
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-title">Quick actions</h2>
+        <p class="section-description">Create an event or manage your existing listings.</p>
+      </div>
+    </div>
+    <div class="quick-actions-grid quick-actions-two">
+      <button class="quick-action" type="button" (click)="navigate('/events/new')">
+        <span class="quick-action-icon"><i class="ti ti-plus" aria-hidden="true"></i></span>
+        <span><strong>Create event</strong><small>Publish a new listing</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/events')">
+        <span class="quick-action-icon"><i class="ti ti-calendar" aria-hidden="true"></i></span>
+        <span><strong>Manage events</strong><small>View and update your events</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+  }
+
+  @if (isParticipant && !loading) {
+  <section class="dashboard-section" aria-label="Participant overview">
+    <div class="metrics-grid">
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/my-registrations')"
+           (keydown.enter)="navigate('/my-registrations')">
+        <span class="metric-icon blue"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">My registrations</span>
+          <span class="metric-value">{{ myRegistrations.length }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/my-registrations')"
+           (keydown.enter)="navigate('/my-registrations')">
+        <span class="metric-icon teal"><i class="ti ti-calendar-time" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Upcoming events</span>
+          <span class="metric-value">{{ upcomingRegistrations.length }}</span>
+          <span class="metric-note">From your registration records</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/my-tickets')"
+           (keydown.enter)="navigate('/my-tickets')">
+        <span class="metric-icon navy"><i class="ti ti-ticket" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">My tickets</span>
+          <span class="metric-value">{{ myTickets.length }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card is-interactive"
+           role="button"
+           tabindex="0"
+           (click)="navigate('/my-payments')"
+           (keydown.enter)="navigate('/my-payments')">
+        <span class="metric-icon amber"><i class="ti ti-credit-card" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Payment history</span>
+          <span class="metric-value">{{ myPayments.length }}</span>
+        </span>
+        <i class="ti ti-arrow-up-right metric-arrow" aria-hidden="true"></i>
+      </div>
+
+      <div class="metric-card spending-card">
+        <span class="metric-icon spending-icon"><i class="ti ti-currency-dollar" aria-hidden="true"></i></span>
+        <span class="metric-copy">
+          <span class="metric-label">Total spent</span>
+          <span class="metric-value">${{ myTotalSpent | number:'1.2-2' }}</span>
+          <span class="metric-note">Paid transactions</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section panel">
+    <div class="section-heading panel-heading">
+      <div>
+        <h2 class="section-title">Recent registrations</h2>
+        <p class="section-description">Your latest event booking activity.</p>
+      </div>
+      <button class="text-action" type="button" (click)="navigate('/my-registrations')">
+        View all <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="recent-registration-list">
+      @for (registration of recentParticipantRegistrations; track registration.id) {
+      <button class="recent-registration" type="button" (click)="navigate('/events/' + registration.eventId)">
+        <span class="recent-registration-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+        <span class="recent-registration-copy">
+          <strong>{{ registration.eventTitle }}</strong>
+          <small>Registered {{ registration.registrationDate | date:'mediumDate' }}</small>
+        </span>
+        <span class="status-pill"
+              [class.status-cancelled]="registration.status === 'Cancelled'">{{ registration.status }}</span>
+        <i class="ti ti-chevron-right recent-registration-arrow" aria-hidden="true"></i>
+      </button>
+      } @empty {
+      <div class="empty-state compact-empty">
+        <span class="empty-icon"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span>
+        <h3>No registrations yet</h3>
+        <p>Browse events to find your next experience.</p>
+      </div>
+      }
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-title">Quick actions</h2>
+        <p class="section-description">Find events and manage your bookings.</p>
+      </div>
+    </div>
+    <div class="quick-actions-grid">
+      <button class="quick-action" type="button" (click)="navigate('/events')">
+        <span class="quick-action-icon"><i class="ti ti-search" aria-hidden="true"></i></span>
+        <span><strong>Browse events</strong><small>Explore what’s coming up</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/my-tickets')">
+        <span class="quick-action-icon"><i class="ti ti-ticket" aria-hidden="true"></i></span>
+        <span><strong>My tickets</strong><small>View and download tickets</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/my-payments')">
+        <span class="quick-action-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></span>
+        <span><strong>Payment history</strong><small>Review your transactions</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="quick-action" type="button" (click)="navigate('/my-registrations')">
+        <span class="quick-action-icon"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span>
+        <span><strong>My registrations</strong><small>Review your bookings</small></span>
+        <i class="ti ti-arrow-right action-arrow" aria-hidden="true"></i>
+      </button>
+    </div>
+  </section>
+  }
+</main>

@@ -1,0 +1,55 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Platform administration</p>
+      <h1 class="page-title">All registrations</h1>
+      <p class="page-subtitle">View registrations across all events.</p>
+    </div>
+  </header>
+
+  @if (error) {
+  <div class="error-banner" role="alert">
+    <i class="ti ti-alert-circle" aria-hidden="true"></i>{{ error }}
+  </div>
+  }
+
+  @if (loading) {
+  <div class="loading-state" role="status">Loading registrations...</div>
+  } @else if (registrations.length > 0) {
+  <section class="table-card" aria-label="All event registrations">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Event</th>
+            <th>Registration date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (registration of registrations; track registration.id) {
+          <tr>
+            <td class="participant-cell">{{ registration.attendeeName }}</td>
+            <td>{{ registration.eventTitle }}</td>
+            <td class="date-cell">{{ registration.registrationDate | date:'medium' }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="'status-' + registration.status.toLowerCase()">
+                <span class="status-dot" aria-hidden="true"></span>
+                {{ registration.status }}
+              </span>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  } @else {
+  <section class="empty-state">
+    <span class="empty-icon"><i class="ti ti-ticket-off" aria-hidden="true"></i></span>
+    <h2>No registrations found</h2>
+    <p>Registrations will appear here when participants book events.</p>
+  </section>
+  }
+</main>

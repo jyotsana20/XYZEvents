@@ -1,0 +1,156 @@
+<main class="page-container">
+  @if (loading) {
+  <div class="loading-state" role="status">Loading event...</div>
+  } @else if (error) {
+  <div class="error-state" role="alert">
+    <span class="error-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></span>
+    <p>{{ error }}</p>
+    <button class="btn-secondary" type="button" (click)="goBack()">Back to Events</button>
+  </div>
+  } @else if (event) {
+  <header class="page-header">
+    <button class="btn-back" type="button" (click)="goBack()">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i>
+      Events
+    </button>
+    <div class="page-actions">
+      @if (isParticipant && event.isPublished && event.status === 'Upcoming') {
+      <div class="registration-area">
+        @if (registrationSuccess) {
+        <div class="reg-success" role="status">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>{{ registrationSuccess }}
+        </div>
+        }
+        @if (registrationError) {
+        <div class="reg-error" role="alert">{{ registrationError }}</div>
+        }
+
+        @if (!myRegistration || isCancelled) {
+        <button class="btn-register"
+                type="button"
+                [disabled]="registering || event.availableSeats === 0"
+                (click)="register()">
+          @if (registering) { Registering... }
+          @else if (event.availableSeats === 0) { Fully Booked }
+          @else { Register Now }
+        </button>
+        } @else if (isRegistered) {
+        <span class="registered-badge">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>You’re registered
+        </span>
+        <button class="btn-cancel-reg"
+                type="button"
+                [disabled]="registering"
+                (click)="cancelRegistration()">
+          {{ registering ? 'Cancelling...' : 'Cancel Registration' }}
+        </button>
+        }
+      </div>
+      }
+      @if (canEdit) {
+      <button class="btn-primary" type="button" (click)="goToEdit()">
+        <i class="ti ti-edit" aria-hidden="true"></i>
+        Edit Event
+      </button>
+      }
+    </div>
+  </header>
+
+  <article class="detail-card">
+    <section class="event-hero">
+      <div class="hero-copy">
+        <span class="category-tag">{{ event.categoryName }}</span>
+        <h1 class="event-title">{{ event.title }}</h1>
+        <p class="organizer">
+          <i class="ti ti-user-circle" aria-hidden="true"></i>
+          Organised by {{ event.organizerName }}
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="status-badge" [ngClass]="statusClass">{{ event.status }}</span>
+        @if (isSuperAdmin || (isEventOrganiser && event.organizerId === currentUserId)) {
+        <span class="publication-badge" [class.is-published]="event.isPublished">
+          {{ event.isPublished ? 'Published' : 'Unpublished' }}
+        </span>
+        }
+      </div>
+    </section>
+
+    <section class="info-grid" aria-label="Event information">
+      <div class="info-item">
+        <span class="info-label"><i class="ti ti-calendar-event" aria-hidden="true"></i> Starts</span>
+        <span class="info-value">{{ event.startDate | date:'medium' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label"><i class="ti ti-calendar-time" aria-hidden="true"></i> Ends</span>
+        <span class="info-value">{{ event.endDate | date:'medium' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label"><i class="ti ti-map-pin" aria-hidden="true"></i> Location</span>
+        <span class="info-value">{{ event.location || '—' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label"><i class="ti ti-credit-card" aria-hidden="true"></i> Price</span>
+        <span class="info-value">{{ event.price | currency:'USD':'symbol':'1.2-2' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label"><i class="ti ti-armchair" aria-hidden="true"></i> Available seats</span>
+        <span class="info-value">{{ event.availableSeats }} of {{ event.capacity }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label"><i class="ti ti-clock" aria-hidden="true"></i> Created</span>
+        <span class="info-value">{{ event.createdAt | date:'mediumDate' }}</span>
+      </div>
+    </section>
+
+    <section class="description-section ai-section" aria-label="AI event summary">
+      <app-event-summary [eventId]="event.id"></app-event-summary>
+    </section>
+
+    @if (event.description) {
+    <section class="description-section">
+      <h2 class="section-title">About this event</h2>
+      <p class="description-text">{{ event.description }}</p>
+    </section>
+    }
+
+    @if (canEdit) {
+    <section class="registrations-section">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">Event registrations</h2>
+          <p class="section-subtitle">Attendees registered for this event.</p>
+        </div>
+      </div>
+      @if (registrationError) {
+      <div class="error-banner" role="alert">{{ registrationError }}</div>
+      }
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Participant</th>
+              <th>Registration date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (registration of eventRegistrations; track registration.id) {
+            <tr>
+              <td class="primary-cell">{{ registration.attendeeName }}</td>
+              <td>{{ registration.registrationDate | date:'medium' }}</td>
+              <td><span class="registration-status">{{ registration.status }}</span></td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="3" class="empty-state">No registrations found.</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    }
+  </article>
+  }
+</main>

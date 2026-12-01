@@ -1,0 +1,40 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Your event access</p>
+      <h1 class="page-title">My tickets</h1>
+      <p class="page-sub">View your ticket details and download a PDF copy.</p>
+    </div>
+  </header>
+
+  @if (downloadError) {
+  <div class="error-banner" role="alert">
+    <i class="ti ti-alert-circle" aria-hidden="true"></i>{{ downloadError }}
+  </div>
+  }
+
+  @if (loading) {
+  <div class="loading-state" role="status">Loading your tickets...</div>
+  } @else if (error) {
+  <div class="state-card error-state" role="alert">
+    <span class="state-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></span>
+    <p>{{ error }}</p>
+    <button class="btn-secondary" type="button" (click)="loadTickets()">Try again</button>
+  </div>
+  } @else if (tickets.length === 0) {
+  <div class="state-card empty-state">
+    <span class="state-icon"><i class="ti ti-ticket" aria-hidden="true"></i></span>
+    <h2>No tickets yet</h2>
+    <p>Register for an event to get your ticket here.</p>
+  </div>
+  } @else {
+  <section class="tickets-grid" aria-label="Your event tickets">
+    @for (ticket of tickets; track ticket.id) {
+    <app-ticket-card
+      [ticket]="ticket"
+      (download)="downloadTicket($event)">
+    </app-ticket-card>
+    }
+  </section>
+  }
+</main>

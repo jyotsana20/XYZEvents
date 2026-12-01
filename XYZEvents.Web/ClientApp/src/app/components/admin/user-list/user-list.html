@@ -1,0 +1,128 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Platform administration</p>
+      <h1 class="page-title">Users</h1>
+      <p class="page-sub">Manage all platform users and access.</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="openAddModal()">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      Add user
+    </button>
+  </header>
+
+  @if (isLoading) {
+  <div class="loading-state" role="status">Loading users...</div>
+  } @else if (users.length > 0) {
+  <section class="table-card" aria-label="Platform users">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user.id) {
+          <tr>
+            <td>
+              <div class="user-cell">
+                <span class="avatar" aria-hidden="true">{{ user.fullName[0] || '?' }}</span>
+                <span class="user-name">{{ user.fullName }}</span>
+              </div>
+            </td>
+            <td class="muted">{{ user.email }}</td>
+            <td><span class="role-badge" [ngClass]="getRoleBadgeClass(user.role)">{{ user.role }}</span></td>
+            <td>
+              <select class="status-select" [ngClass]="getStatusClass(user.status)"
+                      [attr.aria-label]="'Status for ' + user.fullName"
+                      [(ngModel)]="user.status"
+                      (ngModelChange)="updateStatus(user, $event)">
+                @for (s of statuses; track s) {
+                <option [value]="s">{{ s }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="icon-btn" type="button" (click)="openEditModal(user)"
+                        [attr.aria-label]="'Edit ' + user.fullName" title="Edit user">
+                  <i class="ti ti-edit" aria-hidden="true"></i>
+                </button>
+                <button class="icon-btn danger" type="button" (click)="deleteUser(user)"
+                        [attr.aria-label]="'Delete ' + user.fullName" title="Delete user">
+                  <i class="ti ti-trash" aria-hidden="true"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  } @else {
+  <section class="empty-state">
+    <span class="empty-icon"><i class="ti ti-users" aria-hidden="true"></i></span>
+    <h2>No users found</h2>
+    <p>Add a user to begin managing platform access.</p>
+    <button class="btn-primary" type="button" (click)="openAddModal()">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      Add user
+    </button>
+  </section>
+  }
+
+  @if (showModal) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <section class="modal" role="dialog" aria-modal="true" [attr.aria-label]="isEditMode ? 'Edit user' : 'Add user'"
+             (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">User management</p>
+          <h2>{{ isEditMode ? 'Edit user' : 'Add user' }}</h2>
+        </div>
+        <button class="icon-btn" type="button" (click)="closeModal()" aria-label="Close dialog">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="user-full-name">Full name</label>
+          <input id="user-full-name" type="text" [(ngModel)]="form.fullName" placeholder="Full name" />
+        </div>
+        @if (!isEditMode) {
+        <div class="form-group">
+          <label for="user-email">Email</label>
+          <input id="user-email" type="email" [(ngModel)]="form.email" placeholder="name@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="user-password">Password</label>
+          <input id="user-password" type="password" [(ngModel)]="form.password" placeholder="Set an initial password" />
+        </div>
+        }
+        <div class="form-group">
+          <label for="user-role">Role</label>
+          <select id="user-role" [(ngModel)]="form.role">
+            @for (role of roles; track role) {
+            <option [value]="role">{{ role }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button class="btn-secondary" type="button" (click)="closeModal()">Cancel</button>
+        <button class="btn-primary" type="button" (click)="saveUser()">
+          {{ isEditMode ? 'Save changes' : 'Create user' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+  }
+</main>

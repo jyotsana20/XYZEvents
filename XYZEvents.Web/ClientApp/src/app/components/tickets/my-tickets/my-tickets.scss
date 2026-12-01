@@ -1,0 +1,126 @@
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.375rem;
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.page-sub {
+  margin: 0.375rem 0 0;
+  color: var(--color-text-tertiary);
+  font-size: 0.875rem;
+}
+
+.error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.8125rem;
+}
+
+.loading-state {
+  padding: 3rem 1rem;
+  color: var(--color-text-tertiary);
+  text-align: center;
+}
+
+.state-card {
+  display: flex;
+  min-height: 18rem;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  border: 1px dashed var(--color-border-tertiary);
+  border-radius: var(--radius-xl);
+  background: var(--color-background-primary);
+  text-align: center;
+
+  h2 {
+    margin: 0.5rem 0;
+    color: var(--color-text-primary);
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--color-text-tertiary);
+    font-size: 0.875rem;
+  }
+}
+
+.state-icon {
+  display: inline-flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: #f0fdfa;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+
+.error-state .state-icon {
+  background: #fef2f2;
+  color: var(--color-danger);
+}
+
+.btn-secondary {
+  min-height: 2.375rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: var(--radius-md);
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-background-secondary);
+  }
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .tickets-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

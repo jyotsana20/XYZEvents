@@ -1,0 +1,77 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Your activity</p>
+      <h1 class="page-title">My registrations</h1>
+      <p class="page-sub">Review the events you have registered for.</p>
+    </div>
+  </header>
+
+  @if (actionError) {
+  <div class="error-banner" role="alert">
+    <i class="ti ti-alert-circle" aria-hidden="true"></i>{{ actionError }}
+  </div>
+  }
+
+  @if (loading) {
+  <div class="loading-state" role="status">Loading your registrations...</div>
+  } @else if (error) {
+  <div class="state-card error-state" role="alert">
+    <span class="state-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></span>
+    <p>{{ error }}</p>
+    <button class="btn-secondary" type="button" (click)="loadRegistrations()">Try again</button>
+  </div>
+  } @else if (visibleRegistrations.length === 0) {
+  <div class="state-card empty-state">
+    <span class="state-icon"><i class="ti ti-clipboard-list" aria-hidden="true"></i></span>
+    <h2>No registrations yet</h2>
+    <p>Browse events and register to see them here.</p>
+    <button class="btn-primary" type="button" (click)="router.navigate(['/events'])">
+      Browse events
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  } @else {
+  <section class="registrations-grid" aria-label="Your event registrations">
+    @for (reg of visibleRegistrations; track reg.id) {
+    <article class="registration-card" [class.cancelled]="reg.status === 'Cancelled'">
+      <header class="card-header">
+        <span class="reg-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+        <span class="status-badge" [ngClass]="getStatusClass(reg.status)">{{ reg.status }}</span>
+      </header>
+
+      <div class="registration-main">
+        <p class="registration-reference">Registration #{{ reg.id }}</p>
+        <h2 class="event-title">{{ reg.eventTitle }}</h2>
+      </div>
+
+      <dl class="card-details">
+        <div class="detail-row">
+          <dt class="detail-label">Registered</dt>
+          <dd class="detail-value">{{ reg.registrationDate | date:'medium' }}</dd>
+        </div>
+        <div class="detail-row">
+          <dt class="detail-label">Participant</dt>
+          <dd class="detail-value">{{ reg.attendeeName }}</dd>
+        </div>
+      </dl>
+
+      <footer class="card-actions">
+        <button class="btn-view" type="button" (click)="goToEvent(reg.eventId)">
+          View event
+          <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+        </button>
+        @if (reg.status === 'Confirmed' || reg.status === 'Paid') {
+        <button class="btn-cancel"
+                type="button"
+                [disabled]="cancellingId === reg.id"
+                (click)="cancelRegistration(reg)">
+          {{ cancellingId === reg.id ? 'Cancelling...' : 'Cancel' }}
+        </button>
+        }
+      </footer>
+    </article>
+    }
+  </section>
+  }
+</main>

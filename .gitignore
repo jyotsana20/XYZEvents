@@ -1,0 +1,41 @@
+
+# .NET build files
+**/bin/
+**/obj/
+
+# Node / Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Configuration and secrets
+appsettings.*.json
+.envgit check-ignore -v --no-index XYZEvents.Web/appsettings.json
+.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated reports
+*.pdf
+
+# Exclude old nested shadow projects
+/XYZEvents.Infrastructure/EventHub.web/
+/XYZEvents.Web/EventHub.Infrastructure/
+
+# Configuration and secrets
+**/appsettings.json
+**/appsettings.*.json
+.env
+.env.*

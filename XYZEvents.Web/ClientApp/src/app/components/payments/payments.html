@@ -1,0 +1,83 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Transaction records</p>
+      <h1 class="page-title">{{ pageTitle }}</h1>
+      <p class="page-subtitle">{{ pageSubtitle }}</p>
+    </div>
+  </header>
+
+  @if (error) {
+  <div class="error-banner" role="alert">
+    <i class="ti ti-alert-circle" aria-hidden="true"></i>{{ error }}
+  </div>
+  }
+
+  @if (!loading && payments.length > 0) {
+  <section class="summary-row" aria-label="Payment summary">
+    <article class="summary-card">
+      <span class="summary-icon navy"><i class="ti ti-receipt" aria-hidden="true"></i></span>
+      <span class="summary-copy">
+        <span class="summary-label">Total transactions</span>
+        <span class="summary-value">{{ payments.length }}</span>
+      </span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon teal"><i class="ti ti-circle-check" aria-hidden="true"></i></span>
+      <span class="summary-copy">
+        <span class="summary-label">Total completed</span>
+        <span class="summary-value">{{ totalAmount | currency:'USD':'symbol':'1.2-2' }}</span>
+      </span>
+    </article>
+  </section>
+  }
+
+  @if (loading) {
+  <div class="loading-state" role="status">Loading payments...</div>
+  } @else if (payments.length > 0) {
+  <section class="table-card" aria-label="Payment history">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Transaction</th>
+            <th>Event</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (payment of payments; track payment.id) {
+          <tr>
+            <td class="id-cell">#{{ payment.id }}</td>
+            <td class="event-cell">{{ payment.eventTitle }}</td>
+            <td>
+              <span class="method-badge">
+                <span aria-hidden="true">{{ getMethodIcon(payment.paymentMethod) }}</span>
+                {{ payment.paymentMethod }}
+              </span>
+            </td>
+            <td class="amount-cell">{{ payment.amount | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(payment.status)">
+                <span class="status-dot" aria-hidden="true"></span>
+                {{ payment.status }}
+              </span>
+            </td>
+            <td class="date-cell">{{ payment.paidAt | date:'mediumDate' }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  } @else {
+  <section class="empty-state">
+    <span class="empty-icon"><i class="ti ti-receipt-off" aria-hidden="true"></i></span>
+    <h2>No payments found</h2>
+    <p>Payment transactions will appear here when available.</p>
+  </section>
+  }
+</main>

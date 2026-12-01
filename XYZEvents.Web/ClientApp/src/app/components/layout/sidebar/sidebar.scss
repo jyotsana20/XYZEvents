@@ -1,0 +1,258 @@
+:host {
+  display: block;
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: var(--sidebar-width);
+  flex-direction: column;
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 4px 0 16px rgb(15 23 42 / 10%);
+  transition: width 180ms ease;
+}
+
+.sidebar-logo {
+  display: flex;
+  min-height: var(--header-height);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+
+  i {
+    color: #5eead4;
+    font-size: 1.4rem;
+  }
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow: auto;
+  padding: 1.25rem 0.75rem;
+}
+
+.nav-section {
+  margin-bottom: 1.25rem;
+}
+
+.nav-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  padding: 0 0.75rem;
+  color: #94a3b8;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  min-height: 2.625rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.125rem 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-md);
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  i {
+    width: 1.25rem;
+    flex: 0 0 1.25rem;
+    color: #94a3b8;
+    font-size: 1.125rem;
+    text-align: center;
+  }
+
+  &:hover {
+    background: rgb(255 255 255 / 8%);
+    color: #ffffff;
+
+    i {
+      color: #5eead4;
+    }
+  }
+
+  &.active {
+    background: rgb(255 255 255 / 12%);
+    color: #ffffff;
+    box-shadow: inset 3px 0 #2dd4bf;
+
+    i {
+      color: #5eead4;
+    }
+  }
+}
+
+.sidebar-user {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem 0.75rem 1rem;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.user-mini {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  > i {
+    margin-left: auto;
+    color: #94a3b8;
+    font-size: 0.875rem;
+  }
+}
+
+.avatar {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 12%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.user-name {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-role {
+  margin-top: 0.125rem;
+  color: #94a3b8;
+  font-size: 0.6875rem;
+}
+
+.logout-btn {
+  display: flex;
+  min-height: 2.375rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  i {
+    width: 1.25rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  &:hover {
+    background: rgb(248 113 113 / 12%);
+    color: #fecaca;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar-logo {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+
+    i {
+      font-size: 1.5rem;
+    }
+  }
+
+  .sidebar-nav {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .nav-item {
+    justify-content: center;
+    gap: 0;
+    padding: 0.625rem 0;
+    font-size: 0;
+
+    i {
+      font-size: 1.25rem;
+    }
+  }
+
+  .sidebar-user {
+    align-items: center;
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .user-mini {
+    justify-content: center;
+    padding: 0.375rem 0;
+
+    > i,
+    .user-info {
+      display: none;
+    }
+  }
+
+  .logout-btn {
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    padding: 0.625rem 0;
+    font-size: 0;
+
+    i {
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .nav-item {
+    transition: none;
+  }
+}

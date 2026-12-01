@@ -1,0 +1,126 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Event management</p>
+      <h1 class="page-title">{{ isEditMode ? 'Edit event' : 'Create an event' }}</h1>
+      <p class="page-subtitle">
+        {{ isEditMode ? 'Update the details for your event.' : 'Add the details attendees need to know.' }}
+      </p>
+    </div>
+  </header>
+
+  @if (error) {
+  <div class="error-banner" role="alert">
+    <i class="ti ti-alert-circle" aria-hidden="true"></i>{{ error }}
+  </div>
+  }
+  @if (successMessage) {
+  <div class="success-popup" role="status">
+    <span class="success-icon"><i class="ti ti-check" aria-hidden="true"></i></span>
+    {{ successMessage }}
+  </div>
+  }
+
+  @if (loading) {
+  <div class="loading-state" role="status">Loading event...</div>
+  } @else {
+  <section class="form-card">
+    <div class="form-section">
+      <div class="form-section-heading">
+        <span class="form-section-icon"><i class="ti ti-align-box-left-top" aria-hidden="true"></i></span>
+        <div>
+          <h2 class="section-title">Basic information</h2>
+          <p class="section-description">Give your event a name and a clear description.</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="event-title">Event title <span class="required">*</span></label>
+        <input id="event-title" class="form-input" type="text" [(ngModel)]="form.title"
+               placeholder="e.g. Product Design Summit" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="event-description">Description</label>
+        <textarea id="event-description" class="form-textarea" [(ngModel)]="form.description"
+                  rows="4" maxlength="200" placeholder="Describe what attendees can expect..."></textarea>
+        <span class="field-hint">Up to 200 characters.</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="event-category">Category <span class="required">*</span></label>
+          <select id="event-category" class="form-select" [(ngModel)]="form.categoryId">
+            <option [ngValue]="0" disabled>Select a category</option>
+            @for (cat of categories; track cat.id) {
+            <option [ngValue]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="event-location">Location</label>
+          <input id="event-location" class="form-input" type="text" [(ngModel)]="form.location"
+                 placeholder="City or venue" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-section">
+      <div class="form-section-heading">
+        <span class="form-section-icon"><i class="ti ti-calendar-time" aria-hidden="true"></i></span>
+        <div>
+          <h2 class="section-title">Date and time</h2>
+          <p class="section-description">Set when the event begins and ends.</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="event-start">Start date <span class="required">*</span></label>
+          <input id="event-start" class="form-input" type="datetime-local" [(ngModel)]="form.startDate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="event-end">End date <span class="required">*</span></label>
+          <input id="event-end" class="form-input" type="datetime-local" [(ngModel)]="form.endDate" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <div class="form-section">
+      <div class="form-section-heading">
+        <span class="form-section-icon"><i class="ti ti-ticket" aria-hidden="true"></i></span>
+        <div>
+          <h2 class="section-title">Capacity and pricing</h2>
+          <p class="section-description">Set the ticket price and attendee capacity.</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="event-price">Price (USD)</label>
+          <input id="event-price" class="form-input" type="number" [(ngModel)]="form.price"
+                 min="0" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="event-capacity">Capacity</label>
+          <input id="event-capacity" class="form-input" type="number" [(ngModel)]="form.capacity"
+                 min="1" placeholder="100" />
+        </div>
+      </div>
+    </div>
+
+    <footer class="form-actions">
+      <button class="btn-secondary" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn-primary" type="button" [disabled]="saving" (click)="submit()">
+        @if (saving) {
+        <span class="button-spinner" aria-hidden="true"></span>
+        }
+        {{ saving ? 'Saving...' : (isEditMode ? 'Save changes' : 'Create event') }}
+      </button>
+    </footer>
+  </section>
+  }
+</main>

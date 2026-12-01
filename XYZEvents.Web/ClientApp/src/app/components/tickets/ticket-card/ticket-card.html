@@ -1,0 +1,54 @@
+<article class="ticket-card">
+  <header class="ticket-header">
+    <span class="ticket-icon"><i class="ti ti-ticket" aria-hidden="true"></i></span>
+    <div class="ticket-meta">
+      <span class="ticket-id">Ticket #{{ ticket.id }}</span>
+      <span class="ticket-date">Issued {{ ticket.createdAt | date:'mediumDate' }}</span>
+    </div>
+    <span class="ticket-validity">Digital ticket</span>
+  </header>
+
+  <div class="ticket-event">
+    <p class="event-label">Event</p>
+    <h2 class="event-title">{{ ticket.eventTitle || 'Event #' + ticket.eventId }}</h2>
+  </div>
+
+  <dl class="ticket-details">
+    @if (ticket.eventStartDate) {
+    <div class="detail-row">
+      <dt class="detail-label"><i class="ti ti-calendar-event" aria-hidden="true"></i> Date</dt>
+      <dd class="detail-value">{{ ticket.eventStartDate | date:'medium' }}</dd>
+    </div>
+    }
+    @if (ticket.eventLocation) {
+    <div class="detail-row">
+      <dt class="detail-label"><i class="ti ti-map-pin" aria-hidden="true"></i> Location</dt>
+      <dd class="detail-value">{{ ticket.eventLocation }}</dd>
+    </div>
+    }
+    <div class="detail-row">
+      <dt class="detail-label"><i class="ti ti-armchair" aria-hidden="true"></i> Seat</dt>
+      <dd class="detail-value"><span class="seat-badge">{{ ticket.seatNumber }}</span></dd>
+    </div>
+    <div class="detail-row">
+      <dt class="detail-label"><i class="ti ti-credit-card" aria-hidden="true"></i> Price</dt>
+      <dd class="detail-value price">{{ ticket.price | currency:'USD':'symbol':'1.2-2' }}</dd>
+    </div>
+  </dl>
+
+  <footer class="ticket-footer">
+    <button class="btn-download"
+            type="button"
+            [attr.aria-label]="'Download PDF ticket for ' + (ticket.eventTitle || 'event ' + ticket.eventId)"
+            [disabled]="downloading"
+            (click)="onDownload()">
+      @if (downloading) {
+      <span class="button-spinner" aria-hidden="true"></span>
+      <span>Downloading...</span>
+      } @else {
+      <i class="ti ti-download" aria-hidden="true"></i>
+      <span>Download PDF ticket</span>
+      }
+    </button>
+  </footer>
+</article>
