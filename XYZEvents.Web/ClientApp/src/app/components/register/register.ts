@@ -40,14 +40,17 @@ export class Register {
 
     this.authService.register(this.registerForm.value).subscribe({
       next: (res: any) => {
-        this.successMsg = 'تم تسجيلك بنجاح 🎉';
+        this.successMsg = 'Registration completed successfully 🎉';
         this.registerForm.reset();
         this.loading = false;
-        setTimeout(() => this.router.navigate(['/login']), 1500); // تحويل تلقائي
+        setTimeout(() => this.router.navigate(['/login']), 1500); // Redirect automatically.
       },
       error: (err: any) => {
-        // عرض رسالة الخطأ الصحيحة بدل [object Object]
-        this.errorMsg = err?.error?.message || 'حدث خطأ أثناء التسجيل ❌';
+        // Display a readable error message instead of [object Object].
+        const message = err?.error?.message;
+        this.errorMsg = typeof message === 'string' && !/\p{Script=Arabic}/u.test(message)
+          ? message
+          : 'An error occurred while registering ❌';
         this.loading = false;
       }
     });
