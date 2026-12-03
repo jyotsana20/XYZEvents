@@ -1,18 +1,23 @@
-<main class="auth-page" dir="rtl">
+
+<main class="auth-page" dir="ltr">
   <section class="auth-card" aria-labelledby="login-title">
-    <div class="auth-brand" dir="ltr">
-      <span class="brand-mark"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+
+    <div class="auth-brand">
+      <span class="brand-mark">
+        <i class="ti ti-calendar-event" aria-hidden="true"></i>
+      </span>
       <span>XYZ Events</span>
     </div>
 
     <div class="auth-heading">
-      <h1 id="login-title">مرحبًا بك في XYZ Events</h1>
-      <p>سجّل الدخول للمتابعة إلى حسابك</p>
+      <h1 id="login-title">Welcome to XYZ Events</h1>
+      <p>Sign in to continue to your account</p>
     </div>
 
     <form class="auth-form" (ngSubmit)="onSubmit()">
+
       <div class="field">
-        <label for="login-email">البريد الإلكتروني</label>
+        <label for="login-email">Email Address</label>
         <input id="login-email"
                type="email"
                [(ngModel)]="loginData.email"
@@ -23,25 +28,28 @@
       </div>
 
       <div class="field">
-        <label for="login-password">كلمة المرور</label>
+        <label for="login-password">Password</label>
         <input id="login-password"
                type="password"
                [(ngModel)]="loginData.password"
                name="password"
-               placeholder="أدخل كلمة المرور"
+               placeholder="Enter your password"
                autocomplete="current-password"
                required />
       </div>
 
       <button class="auth-submit" type="submit" [disabled]="isLoading">
-        {{ isLoading ? 'جارٍ تسجيل الدخول...' : 'دخول' }}
+        {{ isLoading ? 'Signing in...' : 'Login' }}
       </button>
+
     </form>
 
     <p class="auth-switch">
-      ليس لديك حساب؟
-      <a [routerLink]="['/register']">سجّل الآن</a>
+      Don't have an account?
+      <a [routerLink]="['/register']">Register Now</a>
     </p>
+
   </section>
 </main>
+
 <app-footer></app-footer>

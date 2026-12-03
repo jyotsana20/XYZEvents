@@ -1,34 +1,38 @@
-<main class="auth-page" dir="rtl">
+
+<main class="auth-page" dir="ltr">
   <section class="auth-card" aria-labelledby="register-title">
-    <div class="auth-brand" dir="ltr">
-      <span class="brand-mark"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+
+    <div class="auth-brand">
+      <span class="brand-mark">
+        <i class="ti ti-calendar-event" aria-hidden="true"></i>
+      </span>
       <span>XYZ Events</span>
     </div>
 
     <div class="auth-heading">
-      <h1 id="register-title">إنشاء حساب جديد</h1>
-      <p>أنشئ حسابك للبدء في استكشاف الفعاليات.</p>
+      <h1 id="register-title">Create a New Account</h1>
+      <p>Create your account to start exploring events.</p>
     </div>
 
     <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
       <div class="field">
-        <label for="register-name">الاسم الكامل</label>
+        <label for="register-name">Full Name</label>
         <input id="register-name"
                type="text"
                formControlName="fullName"
-               placeholder="أدخل اسمك الكامل"
+               placeholder="Enter your full name"
                autocomplete="name"
                [attr.aria-invalid]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched"
                aria-describedby="register-name-error">
-        <span class="field-error"
-              id="register-name-error"
+        <span class="field-error" id="register-name-error"
               *ngIf="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
-          الاسم مطلوب
+          Name is required
         </span>
       </div>
 
       <div class="field">
-        <label for="register-email">البريد الإلكتروني</label>
+        <label for="register-email">Email Address</label>
         <input id="register-email"
                type="email"
                formControlName="email"
@@ -36,31 +40,29 @@
                autocomplete="email"
                [attr.aria-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
                aria-describedby="register-email-error">
-        <span class="field-error"
-              id="register-email-error"
+        <span class="field-error" id="register-email-error"
               *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
-          البريد الإلكتروني غير صالح
+          Please enter a valid email address
         </span>
       </div>
 
       <div class="field">
-        <label for="register-password">كلمة المرور</label>
+        <label for="register-password">Password</label>
         <input id="register-password"
                type="password"
                formControlName="password"
-               placeholder="أدخل كلمة المرور"
+               placeholder="Enter your password"
                autocomplete="new-password"
                [attr.aria-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
                aria-describedby="register-password-error">
-        <span class="field-error"
-              id="register-password-error"
+        <span class="field-error" id="register-password-error"
               *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
-          كلمة المرور مطلوبة
+          Password is required
         </span>
       </div>
 
       <button type="submit" class="auth-submit" [disabled]="loading">
-        {{ loading ? 'جاري التسجيل...' : 'سجّل الآن' }}
+        {{ loading ? 'Registering...' : 'Register Now' }}
       </button>
 
       <p class="form-message success" role="status" *ngIf="successMsg">{{ successMsg }}</p>
@@ -68,9 +70,10 @@
     </form>
 
     <button class="auth-back" type="button" (click)="goToLogin()">
-      <i class="ti ti-arrow-right" aria-hidden="true"></i>
-      العودة إلى تسجيل الدخول
+      <i class="ti ti-arrow-left" aria-hidden="true"></i>
+      Back to Login
     </button>
+
   </section>
 </main>
 <app-footer></app-footer>
