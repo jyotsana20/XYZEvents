@@ -62,7 +62,7 @@
     <value>البريد الإلكتروني أو كلمة المرور غير صحيحة</value>
   </data>
   <data name="UserNotFound" xml:space="preserve">
-    <value>المستخدم غير موجود</value>
+    <value></value>
   </data>
   <data name="EmailAlreadyExists" xml:space="preserve">
     <value>البريد الإلكتروني مستخدم بالفعل</value>
